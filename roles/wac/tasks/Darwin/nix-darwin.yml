@@ -4,8 +4,35 @@
       debug:
         msg: "The following task can take a long time, don't close the session."
 
-    - name: Install & run Nix Darwin
-      shell: nix run nix-darwin -- switch --flake ~/.dotfiles/nix/Darwin
+    # The Nix installer appends its hook to these stock macOS files; nix-darwin refuses to
+    # overwrite unrecognised /etc files. Move them aside as it asks (skipped once they are
+    # nix-darwin's symlinks, or already moved).
+    - name: Move /etc shell files aside for nix-darwin
+      shell: |
+        for f in /etc/bashrc /etc/zshrc; do
+          if [ -f "$f" ] && [ ! -L "$f" ] && [ ! -e "$f.before-nix-darwin" ]; then
+            mv "$f" "$f.before-nix-darwin" && echo "moved $f"
+          fi
+        done
       args:
         executable: /bin/bash
-        creates: "/nix/var/nix/profiles/default/bin/nix"
+        creates: "/run/current-system/sw/bin/darwin-rebuild"
+      register: etc_moved
+      changed_when: "'moved' in etc_moved.stdout"
+      become: true
+
+    # First nix-darwin activation; afterwards `./wac.sh apply nix` (darwin-rebuild) takes over.
+    # - full path to nix: the installer's profile is not loaded in this session yet
+    # - flags: root doesn't read ~/.config/nix/nix.conf
+    # - PWD + chdir: configuration.nix imports config/config.nix via $PWD (--impure)
+    # - become: nix-darwin activation must run as root
+    - name: Install & run Nix Darwin
+      shell: >
+        PWD="$(pwd)" /nix/var/nix/profiles/default/bin/nix
+        --extra-experimental-features "nix-command flakes"
+        run nix-darwin -- switch --impure --flake "{{ ansible_env.HOME }}/.dotfiles/nix/Darwin#wac"
+      args:
+        executable: /bin/bash
+        chdir: "{{ ansible_env.HOME }}/.dotfiles"
+        creates: "/run/current-system/sw/bin/darwin-rebuild"
+      become: true

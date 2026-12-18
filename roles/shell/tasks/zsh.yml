@@ -4,6 +4,16 @@
   register: output
   changed_when: output.rc != 0
   notify: user_login_reset
+  when: ansible_facts.system == "Linux"
+
+# No usermod on macOS. /bin/zsh is the default there, so this is normally a no-op.
+- name: Make zsh default shell (macOS)
+  become: true
+  ansible.builtin.user:
+    name: "{{ ansible_user_id }}"
+    shell: /bin/zsh
+  notify: user_login_reset
+  when: ansible_facts.system == "Darwin"
 
 - name: Install zsh theme
   git:

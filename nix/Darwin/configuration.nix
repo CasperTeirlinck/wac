@@ -36,13 +36,14 @@ in {
         "dbeaver-community"
         "ghostty"
         "chatbox"
-        "claude-code"
         "drawio"
-        # "karabiner-elements" # not used to do actual key mappings
+        "font-fira-code-nerd-font"
+        "karabiner-elements" # key remaps, config in home/dot_config/private_karabiner
     ];
     homebrew.brews = [
         # wac
         "chezmoi"
+        "ansible" # replaces the bootstrap pip install once chezmoi owns ~/.zshrc
         "mise"
         # shell
         "tmux"
@@ -76,16 +77,20 @@ in {
         "dolt"
         "argocd"
         "rtk"
+        "rust" # cargo, to build the workmux fork (roles/packages/tasks/Darwin)
+        # nvim snacks.image: SVG/PDF -> raster. The -full build (keg-only, PATH set in
+        # .zshrc_darwin) has librsvg + fontconfig; plain imagemagick fails on text-heavy SVGs.
+        "imagemagick-full"
+        # `mmdc`: renders ```mermaid blocks for snacks.image (uses Brave via PUPPETEER_EXECUTABLE_PATH)
+        "mermaid-cli"
         # system utils
         # "scroll-reverser"
     ];
     homebrew.taps = [
         "common-fate/granted"
         "darksworm/homebrew-tap"
-    ];
-
-    fonts.packages = [
-        pkgs.nerd-fonts.fira-code
+        "localstack/tap"
+        # Each tap must also be in brew_trusted_taps (roles/wac/vars/Darwin.yml).
     ];
 
     # TODO: figure out how to do this all in nix, for now key remaps are handeled by Karabiner-Elements

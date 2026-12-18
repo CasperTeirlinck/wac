@@ -1,1 +1,7 @@
 brew_prefix: /opt/homebrew
+# Third-party taps Homebrew may load formulae/casks from (Homebrew refuses untrusted taps).
+# Keep in sync with homebrew.taps / tap-prefixed brews in nix/Darwin/configuration.nix.
+brew_trusted_taps:
+  - common-fate/granted
+  - darksworm/tap
+  - localstack/tap

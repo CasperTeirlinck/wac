@@ -2,8 +2,19 @@
 
 cd "$(dirname "$0")" || exit 1
 
+# Tools installed by earlier layers (nix, nix-darwin, Homebrew) must be usable in the same
+# run, even from a shell opened before they existed.
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  export PATH="/run/current-system/sw/bin:/nix/var/nix/profiles/default/bin:/opt/homebrew/bin:$PATH"
+fi
+
 function is_wsl() {
   [[ -f /proc/sys/kernel/osrelease ]] && grep -qi microsoft /proc/sys/kernel/osrelease
+}
+
+function fail() {
+  echo "❌ $1 layer failed, stopping." >&2
+  exit 1
 }
 
 function main_apply() {
@@ -13,14 +24,16 @@ function main_apply() {
     echo "🦎 Applying dotfiles (dry):"
   fi
 
+  # Stop at the first failing layer: later layers depend on earlier ones
+  # (ansible installs nix + brew, nix installs chezmoi).
   if [ "$ansible" = true ]; then
-    apply_ansible
+    apply_ansible || fail "Ansible"
   fi
   if [ "$nix" = true ]; then
-    apply_nix
+    apply_nix || fail "Nix"
   fi
   if [ "$chezmoi" = true ]; then
-    apply_chezmoi
+    apply_chezmoi || fail "Chezmoi"
   fi
 }
 
@@ -30,6 +43,10 @@ function main_update() {
   if [ "$nix" = true ]; then
     update_nix
     apply_nix
+  fi
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+    echo "→ 🍺 Upgrading Homebrew packages..."
+    brew update && brew upgrade
   fi
 }
 
@@ -45,11 +62,15 @@ function main_bootstrap() {
   elif [[ "$OSTYPE" == "darwin"* ]]; then
     python3 -m ensurepip
     pip3 install --user ansible
-    echo 'export PATH="$PATH:$(pip3 show ansible | grep Location | awk "{print \$2}" | sed "s|/lib/python/site-packages|/bin|")"' >>~/.zshrc
-    source ~/.zshrc
+    # Temporary: once applied, Homebrew's ansible takes over and chezmoi replaces ~/.zshrc.
+    local ansible_bin
+    ansible_bin="$(python3 -m site --user-base)/bin"
+    local path_line="export PATH=\"\$PATH:$ansible_bin\""
+    grep -qxF "$path_line" ~/.zshrc 2>/dev/null || echo "$path_line" >>~/.zshrc
   fi
 
   echo "🦎 Ready to apply WAC!"
+  echo "→ Open a new shell (or run: exec zsh), then run: ./wac.sh apply"
 }
 
 function apply_ansible() {
@@ -86,9 +107,9 @@ function apply_nix() {
   elif [[ "$OSTYPE" == "darwin"* ]]; then
     # nix-darwin's `system activation` step requires root
     if [ "$dry" = true ]; then
-      darwin-rebuild switch --impure --flake ~/.dotfiles/nix/Darwin --dry-run
+      darwin-rebuild switch --impure --flake ~/.dotfiles/nix/Darwin#wac --dry-run
     else
-      sudo darwin-rebuild switch --impure --flake ~/.dotfiles/nix/Darwin
+      sudo "$(command -v darwin-rebuild)" switch --impure --flake ~/.dotfiles/nix/Darwin#wac
     fi
   fi
 }
@@ -105,7 +126,7 @@ function update_nix() {
 
 function apply_chezmoi() {
   echo "→ 🗃️  Applying Chezmoi..."
-  chezmoi apply
+  chezmoi apply || return 1
 
   if ! is_wsl; then
     return

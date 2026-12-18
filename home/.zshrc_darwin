@@ -35,6 +35,8 @@ export HOMEBREW_PREFIX=/opt/homebrew HOMEBREW_CELLAR=/opt/homebrew/Cellar HOMEBR
 export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
 export PATH="$PATH:$HOME/scripts"
 export PATH="$PATH:$HOME/.local/bin"
+export PATH="$PATH:$HOME/.cargo/bin" # workmux (cargo-built fork)
+export PATH="$PATH:/opt/homebrew/opt/imagemagick-full/bin" # keg-only
 export PATH="$PATH:$HOME/.local/share/nvim/mason/bin"
 export PATH="$PATH:/opt/homebrew/bin:/opt/homebrew/sbin" # do not replace common system packages by linuxbrew versions
 export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
@@ -100,7 +102,7 @@ if [ -e "$HOME/.nix-profile/etc/profile.d/nix.sh" ]; then
   . "$HOME/.nix-profile/etc/profile.d/nix.sh";
 fi
 
-# mermaid-cli (mmdc, via nix) ships no browser; point puppeteer at Brave
+# mermaid-cli (mmdc, via brew) ships no browser; point puppeteer at Brave
 # (homebrew cask) so snacks.image can render ```mermaid blocks in nvim.
 export PUPPETEER_EXECUTABLE_PATH="/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
 

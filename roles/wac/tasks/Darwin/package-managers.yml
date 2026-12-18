@@ -4,24 +4,48 @@
       debug:
         msg: "The following task can take a long time, don't close the session."
 
-    - name: Install Nix Package Manager [1/3]
+    # Multi-user (daemon) install. Runs as root with --yes because Ansible has no TTY
+    # to answer the installer's prompts or its own sudo calls.
+    - name: Install Nix Package Manager [1/2]
       shell: |
         set -o pipefail &&
-        curl -L https://nixos.org/nix/install | sh
+        curl -fsSL https://nixos.org/nix/install | sh -s -- --daemon --yes
       args:
         executable: /bin/bash
         creates: "/nix/var/nix/profiles/default/bin/nix"
-      
-    # TODO: need to restart shell session?
+      become: true
 
-    - name: Install Nix Package Manager [2/3]
+    - name: Install Nix Package Manager [2/2]
       ansible.builtin.lineinfile:
         path: "{{ ansible_env.HOME }}/.config/nix/nix.conf"
         line: experimental-features = nix-command flakes
         create: true
 
+# Uses the official .pkg instead of install.sh: install.sh needs passwordless sudo
+# when NONINTERACTIVE, which Ansible's become password does not provide.
 - name: Install Homebrew
-  shell: NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  shell: |
+    set -euo pipefail
+    url=$(curl -fsSL https://api.github.com/repos/Homebrew/brew/releases/latest \
+      | grep -o '"browser_download_url": *"[^"]*\.pkg"' | head -1 | cut -d'"' -f4)
+    curl -fsSL -o /tmp/Homebrew.pkg "$url"
+    installer -pkg /tmp/Homebrew.pkg -target /
+    rm -f /tmp/Homebrew.pkg
   args:
     executable: /bin/bash
     creates: "{{ brew_prefix }}/bin/brew"
+  become: true
+
+# Must run before nix-darwin's `brew bundle`, which fails on formulae from untrusted taps.
+- name: Trust third-party Homebrew taps
+  shell: |
+    trusted=$({{ brew_prefix }}/bin/brew trust --json=v1)
+    for tap in {{ brew_trusted_taps | join(' ') }}; do
+      if ! grep -q "\"$tap\"" <<<"$trusted"; then
+        {{ brew_prefix }}/bin/brew trust --tap "$tap" && echo "trusted $tap"
+      fi
+    done
+  args:
+    executable: /bin/bash
+  register: brew_trust
+  changed_when: "'trusted ' in brew_trust.stdout"

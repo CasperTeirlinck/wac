@@ -1,3 +1,12 @@
-- name: "No tasks"
-  debug:
-    msg: "No tasks"
+# workmux: fork with nested-session (stack) support, so not installable from the
+# raine/workmux tap. Built with Homebrew's rust into ~/.cargo/bin. Re-running
+# rebuilds only when the branch has new commits.
+- name: Install workmux (nested-sessions fork)
+  command: >
+    {{ brew_prefix }}/bin/cargo install --locked
+    --git https://github.com/CasperTeirlinck/workmux --branch nested-sessions workmux
+  environment:
+    # cargo runs rustc via PATH; Homebrew isn't on Ansible's PATH on a fresh machine
+    PATH: "{{ brew_prefix }}/bin:{{ ansible_env.PATH }}"
+  register: workmux_install
+  changed_when: "'Installed package' in workmux_install.stderr or 'Replaced package' in workmux_install.stderr"

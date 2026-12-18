@@ -30,12 +30,12 @@
     - name: "Apply desktop environment role"
       ansible.builtin.import_role:
         name: "de"
-      when: "{{ role_de }}"
+      when: role_de
 
     - name: "Apply packages role"
       ansible.builtin.import_role:
         name: "packages"
-      when: "{{ role_packages }}"
+      when: role_packages
 
   handlers:
     - import_tasks: handlers/main.yml

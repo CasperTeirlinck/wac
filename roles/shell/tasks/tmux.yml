@@ -4,4 +4,12 @@
     dest: "{{ ansible_env.HOME }}/.tmux/plugins/tpm"
     depth: 1
     single_branch: yes
-    
+
+# Install the @plugin list from ~/.tmux.conf (applied by chezmoi in the wac role).
+- name: Install tmux plugins
+  shell: command -v tmux >/dev/null || exit 0; ~/.tmux/plugins/tpm/bin/install_plugins
+  environment:
+    # tmux comes from Homebrew (macOS) or home-manager (Linux), neither on Ansible's PATH
+    PATH: "/opt/homebrew/bin:{{ ansible_env.HOME }}/.nix-profile/bin:{{ ansible_env.PATH }}"
+  register: tpm_install
+  changed_when: "'download success' in tpm_install.stdout"

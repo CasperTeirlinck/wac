@@ -67,8 +67,9 @@ Useful chezmoi commands while iterating:
 
 ### Editing Nix-managed packages / system settings
 
-- macOS GUI apps + CLIs + system defaults (Dock, Finder, key repeat, fonts) live in `nix/Darwin/configuration.nix` — managed by **nix-darwin**, installs Homebrew casks/brews declaratively.
-- macOS per-user home-manager bits live in `nix/Darwin/home.nix`.
+- macOS GUI apps + CLIs + system defaults (Dock, Finder, key repeat, fonts) live in `nix/Darwin/configuration.nix` — managed by **nix-darwin**, installs Homebrew casks/brews declaratively. On macOS **all packages are Homebrew** (no nixpkgs packages); the flake config is named `wac` (`--flake nix/Darwin#wac`), not after the hostname.
+- macOS per-user home-manager bits (git config only, no packages) live in `nix/Darwin/home.nix`.
+- Claude Code is never installed by WaC (installed manually to stay on latest).
 - Linux user packages live in `nix/Linux/home.nix` (standalone home-manager).
 
 After editing any `.nix` file, apply with:

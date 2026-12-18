@@ -9,15 +9,12 @@
             url = "github:nix-community/home-manager";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        # Fork with nested-session (stack) support; PR-able to raine/workmux.
-        workmux.url = "github:CasperTeirlinck/workmux/nested-sessions";
     };
 
-    outputs = inputs@{ nixpkgs, home-manager, darwin, ... }: 
-        let 
-            hostname = "M604237";
-        in {
-        darwinConfigurations.${hostname} = darwin.lib.darwinSystem {
+    # The config is named "wac" instead of after the hostname, so it applies to any Mac.
+    # Always select it explicitly: `--flake ~/.dotfiles/nix/Darwin#wac`.
+    outputs = inputs@{ nixpkgs, home-manager, darwin, ... }: {
+        darwinConfigurations.wac = darwin.lib.darwinSystem {
             system = "aarch64-darwin";
             modules = [
                 ./configuration.nix
