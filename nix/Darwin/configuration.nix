@@ -123,6 +123,7 @@
         finder.FXPreferredViewStyle = "clmv";
 
         dock.autohide = true;
+        dock.orientation = "left";
         dock.show-recents = false;
         dock.mru-spaces = false;
         dock.tilesize = 40;
