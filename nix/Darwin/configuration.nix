@@ -137,5 +137,14 @@
         WindowManager.EnableStandardClickToShowDesktop = false;
         WindowManager.StandardHideWidgets = true;
         WindowManager.StageManagerHideWidgets = true;
+
+        # Siri off, and its icon out of the menu bar.
+        CustomUserPreferences = {
+            "com.apple.assistant.support"."Assistant Enabled" = false;
+            "com.apple.Siri" = {
+                StatusMenuVisible = false;
+                VoiceTriggerUserEnabled = false;
+            };
+        };
     };
 }
