@@ -52,6 +52,7 @@ in {
         "zoxide"
         "atuin"
         # tooling
+        "gh"
         "yq"
         "ruff"
         "neovim"
