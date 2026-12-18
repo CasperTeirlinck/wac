@@ -135,5 +135,7 @@
         NSGlobalDomain.KeyRepeat = 2; # 120, 90, 60, 30, 12, 6, 2
         NSGlobalDomain.InitialKeyRepeat = 15; # 120, 94, 68, 35, 25, 15
         WindowManager.EnableStandardClickToShowDesktop = false;
+        WindowManager.StandardHideWidgets = true;
+        WindowManager.StageManagerHideWidgets = true;
     };
 }
