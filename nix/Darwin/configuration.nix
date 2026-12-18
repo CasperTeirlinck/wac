@@ -27,13 +27,8 @@
         "brave-browser"
         "keepassxc"
         "obsidian"
-        "iterm2"
-        "rancher"
         "tunnelblick"
-        "dbeaver-community"
         "ghostty"
-        "chatbox"
-        "drawio"
         "font-fira-code-nerd-font"
         "karabiner-elements" # key remaps, config in home/dot_config/private_karabiner
     ];
