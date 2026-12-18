@@ -377,6 +377,14 @@ set -g @fuzzback-popup 1
 set -g @fuzzback-fzf-colors 'pointer:2,prompt:4,info:242,gutter:-1'
 
 set -g @resurrect-capture-pane-contents 'on'
+# nvim: drop the saved args (the nix wrapper's unquoted `--cmd lua ...;...`
+# breaks in a shell) and start as `nvim .`, which opens the explorer.
+# claude: the save hook rewrites the command to `claude --resume <id>`.
+set -g @resurrect-processes '"~nvim->nvim ." claude'
+# Hooks are eval'd inside resurrect's scripts: last_resurrect_file is theirs.
+set -g @resurrect-hook-post-save-layout '~/.config/tmux/resurrect-hook.sh save'
+set -g @resurrect-hook-post-restore-all '~/.config/tmux/resurrect-hook.sh restore "$(last_resurrect_file)"'
+set -g @continuum-restore 'on'
 
 # Theme
 set -g @plugin 'erikw/tmux-powerline'

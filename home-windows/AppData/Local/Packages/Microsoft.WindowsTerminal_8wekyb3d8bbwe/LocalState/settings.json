@@ -54,10 +54,14 @@
         },
         {
             "id": null,
-            "keys": "ctrl+comma"
+            "keys": "win+`"
         },
         {
             "id": null,
+            "keys": "ctrl+comma"
+        },
+        {
+            "id": "Terminal.PasteFromClipboard",
             "keys": "ctrl+v"
         },
         {

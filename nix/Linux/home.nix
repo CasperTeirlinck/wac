@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs, ... }:
 let
   nixGLWrap = pkg: pkgs.runCommand "${pkg.name}-nixgl-wrapper" {} ''
     mkdir $out
@@ -25,6 +25,10 @@ in {
     # see: https://github.com/nix-community/nixGL/issues/114
     pkgs.nixgl.nixGLIntel
 
+    # Worktree + tmux window lifecycle for parallel agents; config is
+    # chezmoi-managed (home/dot_config/workmux/config.yaml).
+    inputs.workmux.packages.${pkgs.system}.default
+
     # (nixGLWrap pkgs.wezterm)
     # (nixGLWrap pkgs.alacritty)
     pkgs.arandr
@@ -34,7 +38,6 @@ in {
     pkgs.rofi
     pkgs.chezmoi
     pkgs.mise
-    pkgs.uv
     pkgs.zsh
     pkgs.fzf
     pkgs.zoxide

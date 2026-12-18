@@ -13,3 +13,10 @@ export PATH="$HOME/.local/share/mise/shims:$PATH"
 # launched from a stack tab. Setting this in zshenv ensures the override
 # propagates through every nested shell/tmux/nvim invocation.
 [ -n "$GHOSTTY_RESOURCES_DIR" ] && export SNACKS_GHOSTTY=1
+
+# Point Wayland clients (wl-copy for the nvim clipboard) at the WSLg socket
+# directly. WSL with systemd often starts without a logind session, so
+# $XDG_RUNTIME_DIR (/run/user/<uid>) never gets created and wl-copy can't
+# find `wayland-0` there. libwayland accepts an absolute WAYLAND_DISPLAY.
+[ -S /mnt/wslg/runtime-dir/wayland-0 ] && [ ! -S "$XDG_RUNTIME_DIR/wayland-0" ] &&
+  export WAYLAND_DISPLAY=/mnt/wslg/runtime-dir/wayland-0

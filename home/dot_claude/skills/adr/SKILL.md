@@ -1,6 +1,6 @@
 ---
 name: adr
-description: Generate an Architecture Decision Record (ADR). Supports two modes — full deliberated ADRs (with Context/Options/Recommendation/Decision sections) and minimal ad-hoc ADRs (1-3 sentences) for decisions made on the fly. Auto-detects the repo's ADR folder under docs/.
+description: Generate an Architecture Decision Record (ADR). Supports two modes — full deliberated ADRs (answer first, in pyramid order) and minimal ad-hoc ADRs (1-3 sentences) for decisions made on the fly. Auto-detects the repo's ADR folder under docs/.
 ---
 
 # ADR Generation
@@ -22,13 +22,22 @@ Two modes. Pick based on how the decision was reached. The sections must be **co
 
 ### Full ADR — deliberated decision
 
-Records the reasoning while a decision is being made (or just after, while it's fresh). Sections: Context, Options, Recommendation, Decision. Frontmatter has `status` (`proposed` | `decided` | `deprecated` | `superseded by ADR-NNNN`), `proposal_date`, `decision_date` (empty until decided), and `deciders`.
+Records the reasoning while a decision is being made (or just after, while it's fresh). It follows the pyramid principle: the answer and the reasons that support it come first, then the context, and the detail last, so a reader can stop after any section and still know the outcome.
+
+- **Title:** the decision as a noun phrase, such as "Container images as the unit of deployment", over a bare topic such as "Workload packaging".
+- **Lead:** the answer in one to three sentences, under the title, with a figure if one helps. While the status is `proposed`, it states the proposal.
+- **Reasons:** directly under the lead, without a heading: the arguments that carry the decision, three at most, as bullets that each stand alone.
+- **Context:** the problem that required a decision, so the reader knows why the answer matters.
+- **Options:** the alternatives, and the reason each one lost.
+- **Details:** last, as reference: what the decision means in practice.
+
+Frontmatter has `author` (the person who wrote the ADR, by first name, from `git config user.name` unless the user names someone else), `status` (`proposed` | `decided` | `deprecated` | `superseded by ADR-NNNN`), `proposal_date`, `decision_date` (empty until decided), and `deciders`.
 
 Template: [templates/full.md](./templates/full.md)
 
 ### Minimal ad-hoc ADR — decision recorded after the fact
 
-Captures a decision that was made on the fly so future readers know it was deliberate. Body is just title + 1-3 sentences: what was decided and why. Frontmatter has `status: decided`, both dates set to today, and `deciders: ad-hoc` to make it explicit that this ADR was not the product of a formal discussion.
+Captures a decision that was made on the fly so future readers know it was deliberate. Body is just title + 1-3 sentences: what was decided and why. Frontmatter has `author`, `status: decided`, both dates set to today, and `deciders: ad-hoc` to make it explicit that this ADR was not the product of a formal discussion.
 
 Template: [templates/ad-hoc.md](./templates/ad-hoc.md)
 
@@ -41,10 +50,11 @@ Ask remaining questions **one at a time** in plain text — do NOT use AskUserQu
 **Full ADR** — ask in order:
 
 1. Title (skip if provided)
-2. Context (what problem requires a decision)
-3. Options
-4. Recommendation (optional — is there a preferred option?)
-5. Deciders
+2. Decision or proposal (the answer)
+3. Reasons
+4. Context (what problem requires a decision)
+5. Options
+6. Deciders
 
 **Minimal ad-hoc ADR** — ask only:
 

@@ -15,9 +15,11 @@
             url = "github:nix-community/home-manager";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        # Fork with nested-session (stack) support; PR-able to raine/workmux.
+        workmux.url = "github:CasperTeirlinck/workmux/nested-sessions";
     };
 
-    outputs = { nixpkgs, nixpkgs-tmux, home-manager, nixgl, ... }:
+    outputs = inputs@{ nixpkgs, nixpkgs-tmux, home-manager, nixgl, ... }:
     let
         system = "x86_64-linux";
         tmuxPin = (import nixpkgs-tmux { inherit system; }).tmux;
@@ -29,9 +31,7 @@
         homeConfigurations."casper" = home-manager.lib.homeManagerConfiguration {
             inherit pkgs;
             modules = [ ./home.nix ];
-
-            # Optionally use extraSpecialArgs
-            # to pass through arguments to home.nix
+            extraSpecialArgs = { inherit inputs; };
         };
     };
 }

@@ -1,0 +1,11 @@
+aliases:
+  # See https://k9scli.io/topics/aliases
+  dp: deployments
+  sec: v1/secrets
+  jo: jobs
+  cr: clusterroles
+  crb: clusterrolebindings
+  ro: roles
+  rb: rolebindings
+  np: networkpolicies
+  mypods: pods all /!kube-system|gke-gmp-system|external-secrets|flux-system
