@@ -22,6 +22,10 @@ in {
       user.name = config-ext.git.userName;
       user.email = config-ext.git.userEmail;
       push.autoSetupRemote = true;
+      # What `gh auth login` writes, which it can't here because home-manager owns this file.
+      # The empty entry clears inherited helpers, so git uses gh's refreshed token.
+      credential."https://github.com".helper = [ "" "!/opt/homebrew/bin/gh auth git-credential" ];
+      credential."https://gist.github.com".helper = [ "" "!/opt/homebrew/bin/gh auth git-credential" ];
     };
   };
 
