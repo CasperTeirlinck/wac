@@ -84,6 +84,10 @@
         # system utils
         # "scroll-reverser"
     ];
+    # Mac App Store apps, installed with `mas`. Needs an App Store sign-in.
+    homebrew.masApps = {
+        WireGuard = 1451685025;
+    };
     homebrew.taps = [
         "common-fate/granted"
         "darksworm/homebrew-tap"
