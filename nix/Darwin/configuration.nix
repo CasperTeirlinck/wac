@@ -26,6 +26,7 @@
         "visual-studio-code"
         "brave-browser"
         "keepassxc"
+        "bitwarden"
         "obsidian"
         "tunnelblick"
         "ghostty"
