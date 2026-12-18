@@ -2,10 +2,7 @@
 # For available options see: https://daiderd.com/nix-darwin/manual/index.html
 
 { config, pkgs, ... }:
-let
-    # Need to import with absolute path (and impure flag) because this config is in gitignore.
-    config-ext = import "${builtins.getEnv "PWD"}/config/config.nix";
-in {
+{
     system.stateVersion = 5;
 
     users.users.casper.home = "/Users/casper";
@@ -125,16 +122,12 @@ in {
         finder.ShowPathbar = true;
         finder.FXPreferredViewStyle = "clmv";
 
-        dock.autohide = false;
+        dock.autohide = true;
         dock.show-recents = false;
         dock.mru-spaces = false;
         dock.tilesize = 40;
-        dock.persistent-apps = [
-            "/Applications/Ghostty.app"
-            "/Applications/KeePassXC.app"
-            "/Applications/Brave Browser.app"
-            "/Applications/Obsidian.app"
-        ] ++ config-ext.dock-extra-apps;
+        # Finder and Trash are always in the Dock, macOS doesn't allow removing them.
+        dock.persistent-apps = [ "/Applications/Ghostty.app" ];
         dock.persistent-others = [];
 
         NSGlobalDomain."com.apple.keyboard.fnState" = true;
