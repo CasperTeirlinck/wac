@@ -7,9 +7,12 @@
 
     users.users.casper.home = "/Users/casper";
     system.primaryUser = "casper";
-    # Spotlight icon out of the menu bar. A currentHost (ByHost) preference, which system.defaults can't write.
+    # Settings system.defaults can't write: a currentHost (ByHost) preference, and the default browser.
     system.activationScripts.postActivation.text = ''
         sudo -u ${config.system.primaryUser} defaults -currentHost write com.apple.Spotlight MenuItemHidden -int 1
+        # Brave as default browser. Each change asks for confirmation in a dialog, so only run it when needed.
+        # shortcut: matches com.brave.browser on any handler, not only http(s), fine unless Brave gets other file types.
+        sudo -u ${config.system.primaryUser} sh -c 'plutil -extract LSHandlers xml1 -o - ${config.users.users.${config.system.primaryUser}.home}/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist 2>/dev/null | grep -q com.brave.browser || /opt/homebrew/bin/defaultbrowser browser'
     '';
     # Enable experimental nix command and flakes.
     nix.settings.experimental-features = "nix-command flakes";
@@ -77,6 +80,7 @@
         "dolt"
         "argocd"
         "rtk"
+        "defaultbrowser" # sets Brave as default browser in the activation script
         "rust" # cargo, to build the workmux fork (roles/packages/tasks/Darwin)
         # nvim snacks.image: SVG/PDF -> raster. The -full build (keg-only, PATH set in
         # .zshrc_darwin) has librsvg + fontconfig; plain imagemagick fails on text-heavy SVGs.
