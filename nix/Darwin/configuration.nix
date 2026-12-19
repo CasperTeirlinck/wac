@@ -7,6 +7,10 @@
 
     users.users.casper.home = "/Users/casper";
     system.primaryUser = "casper";
+    # Spotlight icon out of the menu bar. A currentHost (ByHost) preference, which system.defaults can't write.
+    system.activationScripts.postActivation.text = ''
+        sudo -u ${config.system.primaryUser} defaults -currentHost write com.apple.Spotlight MenuItemHidden -int 1
+    '';
     # Enable experimental nix command and flakes.
     nix.settings.experimental-features = "nix-command flakes";
     # Create /etc/bashrc that loads the nix-darwin environment.
