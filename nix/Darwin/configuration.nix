@@ -32,6 +32,7 @@
         "keepassxc"
         "bitwarden"
         "obsidian"
+        "google-drive"
         "tunnelblick"
         "ghostty"
         "font-fira-code-nerd-font"
