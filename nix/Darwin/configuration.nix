@@ -57,7 +57,7 @@
         "gh"
         "just"
         "mas"
-        "colima" # Linux VM running the Docker engine
+        { name = "colima"; start_service = true; } # Linux VM running the Docker engine, started at login
         "docker" # CLI only, talks to colima
         "yq"
         "ruff"
