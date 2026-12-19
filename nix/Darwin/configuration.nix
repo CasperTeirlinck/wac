@@ -56,6 +56,7 @@
         # tooling
         "gh"
         "just"
+        "mas"
         "yq"
         "ruff"
         "neovim"
