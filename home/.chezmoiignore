@@ -2,6 +2,8 @@
 Library/KeyBindings/DefaultKeyBinding.dict
 {{/* macOS rtk reads ~/Library/Application Support/rtk; symlink it to the XDG copy. Linux uses ~/.config/rtk directly. */}}
 Library/Application Support/rtk
+{{/* Homebrew docker-compose, linked as a docker CLI plugin. */}}
+.docker/cli-plugins/docker-compose
 {{ end }}
 
 {{ if ne .chezmoi.os "linux" }}

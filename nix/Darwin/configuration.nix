@@ -59,6 +59,7 @@
         "mas"
         { name = "colima"; start_service = true; } # Linux VM running the Docker engine, started at login
         "docker" # CLI only, talks to colima
+        "docker-compose" # `docker compose` via the plugin link in home/dot_docker/cli-plugins
         "yq"
         "ruff"
         "neovim"
