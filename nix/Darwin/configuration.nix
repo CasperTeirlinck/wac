@@ -126,6 +126,8 @@
         finder.AppleShowAllFiles = true;
         finder.ShowPathbar = true;
         finder.FXPreferredViewStyle = "clmv";
+        finder.NewWindowTarget = "Other";
+        finder.NewWindowTargetPath = "file://${config.users.users.${config.system.primaryUser}.home}/Downloads/";
 
         dock.autohide = true;
         dock.orientation = "left";
@@ -146,6 +148,9 @@
         # Siri off, and its icon out of the menu bar.
         CustomUserPreferences = {
             "com.apple.assistant.support"."Assistant Enabled" = false;
+            # Tags section out of the Finder sidebar. Recents and Shared are in the protected
+            # sidebar favorites file, so they're unticked by hand in Finder Settings.
+            "com.apple.finder".ShowRecentTags = false;
             "com.apple.Siri" = {
                 StatusMenuVisible = false;
                 VoiceTriggerUserEnabled = false;
