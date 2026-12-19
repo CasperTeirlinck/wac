@@ -7,8 +7,11 @@
 
     users.users.casper.home = "/Users/casper";
     system.primaryUser = "casper";
-    # Settings system.defaults can't write: a currentHost (ByHost) preference, and the default browser.
+    # Settings system.defaults and power.sleep can't write: a currentHost (ByHost) preference, the default browser,
+    # and sleep on battery as well as on the charger.
     system.activationScripts.postActivation.text = ''
+        # Never sleep the system, on any power source (-a). The display still turns off on its own timeout.
+        pmset -a sleep 0
         sudo -u ${config.system.primaryUser} defaults -currentHost write com.apple.Spotlight MenuItemHidden -int 1
         # Brave as default browser. Each change asks for confirmation in a dialog, so only run it when needed.
         # shortcut: matches com.brave.browser on any handler, not only http(s), fine unless Brave gets other file types.
