@@ -55,6 +55,7 @@
         "atuin"
         # tooling
         "gh"
+        "just"
         "yq"
         "ruff"
         "neovim"
