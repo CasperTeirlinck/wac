@@ -24,7 +24,7 @@ local function mux_move(dir)
     end
   end
   pcall(function()
-    require("smart-splits.mux").move_pane(dir, false, "stop")
+    require("smart-splits.backend").move(dir, { at_edge = "stop" })
   end)
 end
 

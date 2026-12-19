@@ -112,16 +112,22 @@ return {
       colorscheme = "onedark",
     },
   },
-  -- smart-splits: multiplexer-agnostic pane navigation, used by the
-  -- nav() keymaps in config/keymaps.lua as the fall-through when no
-  -- nvim window is found in the requested direction. Auto-detects
-  -- tmux/zellij/wezterm/kitty from environment.
+  -- smart-splits: pane navigation across the nvim/tmux boundary, used by the
+  -- nav() keymaps in config/nav.lua as the fall-through when no nvim window is
+  -- found in the requested direction. Core ships no multiplexer support, so the
+  -- tmux backend is a separate plugin, named in `mux.backend`.
   {
-    "mrjones2014/smart-splits.nvim",
+    "smart-splits-nvim/smart-splits.nvim",
     -- Deferred off the startup path (its plugin file sources at ~25ms). The
     -- nav/resize keymaps require it lazily at press-time, so VeryLazy is early
-    -- enough. Default lazy=false (lazy.lua) is why it was eager.
+    -- enough. tmux spots nvim panes itself (is_vim in dot_tmux.conf.tmpl), so it
+    -- doesn't depend on the backend's @pane-is-vim, which is set at load time.
     event = "VeryLazy",
-    opts = {},
+    dependencies = {
+      { "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
+    },
+    opts = {
+      mux = { backend = "smart-splits-backend-tmux" },
+    },
   },
 }
