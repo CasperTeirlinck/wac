@@ -57,6 +57,8 @@
         "gh"
         "just"
         "mas"
+        "colima" # Linux VM running the Docker engine
+        "docker" # CLI only, talks to colima
         "yq"
         "ruff"
         "neovim"

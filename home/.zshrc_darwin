@@ -41,7 +41,6 @@ export PATH="$PATH:$HOME/.local/share/nvim/mason/bin"
 export PATH="$PATH:/opt/homebrew/bin:/opt/homebrew/sbin" # do not replace common system packages by linuxbrew versions
 export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin"
 export PATH="$PATH:/opt/mssql-tools18/bin"
-export PATH="$PATH:$HOME/.rd/bin"
 export PATH="$PATH:${KREW_ROOT:-$HOME/.krew}/bin"
 
 # Set theme
