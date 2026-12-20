@@ -144,7 +144,7 @@ set-option -g renumber-windows on
 # Shared tab body for both window-status formats: live per-pane loop while
 # automatic-rename is on, the pinned name (with optional accent) otherwise.
 # Tab-sessions (stack-*) prefix the window number, the target of their M-<n> keys.
-{{ $tabbody := `#{?#{m:stack-*,#{session_name}},#{window_index} ,}#{?automatic-rename,#{P:#{?#{==:#{pane_current_command},workmux},,#{?#{!=:#{b:pane_current_path},casper},#{b:pane_current_path},~}#{?#{!=:#{pane_current_command},zsh}, #[fg=green]#{pane_current_command}#[fg=default],}#{?#{!=:#{pane_index},#{window_panes}}, | ,}},#{?#{==:#{pane_current_command},workmux},,#[bold]#{?#{!=:#{b:pane_current_path},casper},#{b:pane_current_path},~}#{?#{!=:#{pane_current_command},zsh}, #[fg=green]#{pane_current_command}#[fg=default],}#{?#{!=:#{pane_index},#{window_panes}}, | ,}#[nobold]}},#{?@tab_accent,#[fg=green]#[bold],}#W}` }}
+{{ $tabbody := `#{?#{m:stack-*,#{session_name}},#[fg=#5c6370]#{window_index}#[fg=default] ,}#{?automatic-rename,#{P:#{?#{==:#{pane_current_command},workmux},,#{?#{!=:#{b:pane_current_path},casper},#{b:pane_current_path},~}#{?#{!=:#{pane_current_command},zsh}, #[fg=green]#{pane_current_command}#[fg=default],}#{?#{!=:#{pane_index},#{window_panes}}, | ,}},#{?#{==:#{pane_current_command},workmux},,#[bold]#{?#{!=:#{b:pane_current_path},casper},#{b:pane_current_path},~}#{?#{!=:#{pane_current_command},zsh}, #[fg=green]#{pane_current_command}#[fg=default],}#{?#{!=:#{pane_index},#{window_panes}}, | ,}#[nobold]}},#{?@tab_accent,#[fg=green]#[bold],}#W}` }}
 set-option -g status-interval 5
 set-option -g automatic-rename on
 set-window-option -g window-status-style fg=white,bg=default
