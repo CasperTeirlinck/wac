@@ -17,6 +17,11 @@
         # shortcut: matches com.brave.browser on any handler, not only http(s), fine unless Brave gets other file types.
         sudo -u ${config.system.primaryUser} sh -c 'plutil -extract LSHandlers xml1 -o - ${config.users.users.${config.system.primaryUser}.home}/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist 2>/dev/null | grep -q com.brave.browser || /opt/homebrew/bin/defaultbrowser browser'
     '';
+    # The second monitor on the Dell dock only shows while DisplayLink Manager runs.
+    launchd.user.agents.displaylink-manager.serviceConfig = {
+        ProgramArguments = [ "/usr/bin/open" "-a" "DisplayLink Manager" ];
+        RunAtLoad = true;
+    };
     # Enable experimental nix command and flakes.
     nix.settings.experimental-features = "nix-command flakes";
     # Create /etc/bashrc that loads the nix-darwin environment.
