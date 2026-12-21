@@ -169,6 +169,8 @@
                 StatusMenuVisible = false;
                 VoiceTriggerUserEnabled = false;
             };
+            # Pointer acceleration off for mice (System Settings > Mouse > Advanced). The trackpad has its own settings.
+            NSGlobalDomain."com.apple.mouse.linear" = true;
         };
     };
 }
