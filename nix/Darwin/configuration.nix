@@ -45,6 +45,7 @@
         "font-fira-code-nerd-font"
         "karabiner-elements" # key remaps, config in home/dot_config/private_karabiner
         "orcaslicer"
+        "displaylink" # driver for the Dell D6000 dock, which sends video over USB
     ];
     homebrew.brews = [
         # wac
