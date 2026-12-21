@@ -150,7 +150,7 @@
         finder.NewWindowTargetPath = "file://${config.users.users.${config.system.primaryUser}.home}/Downloads/";
 
         dock.autohide = true;
-        dock.orientation = "left";
+        dock.orientation = "right";
         dock.show-recents = false;
         dock.mru-spaces = false;
         dock.tilesize = 40;
