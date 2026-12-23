@@ -307,8 +307,9 @@ bind-key -r '}' if-shell "$is_vim" "send-keys {{$prefix}} '}'" "swap-window -d -
 # cancelled by workmux's layout enforcement (same cascade as prefix-z), which
 # dumps the picker into the small pane. Zooming a plain pane has no cascade.
 # On cancel, focus stays on that other pane rather than the stack pane.
+# The window tree opens without the pane preview (-N).
 bind s choose-tree -Zs -f '#{?#{m:stack-*,#{session_name}},0,1}'
-bind w choose-tree -Zw -f '#{?#{m:stack-*,#{session_name}},0,1}'
+bind w choose-tree -NZw -f '#{?#{m:stack-*,#{session_name}},0,1}'
 
 # Tree mode (prefix-w / prefix-s) extra keys: w = up, s = down, Space =
 # select. Tree-mode keys are hardcoded in tmux (no bindable keytable), but
