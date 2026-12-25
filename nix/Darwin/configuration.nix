@@ -52,6 +52,7 @@
         "orcaslicer"
         "bambu-studio"
         "granola"
+        "whatsapp"
         "displaylink" # driver for the Dell D6000 dock, which sends video over USB
     ];
     homebrew.brews = [
