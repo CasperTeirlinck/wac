@@ -48,6 +48,7 @@
         "ghostty"
         "claude" # desktop app, updates itself. Claude Code is installed by hand, not here.
         "font-fira-code-nerd-font"
+        "font-noto-music"
         "karabiner-elements" # key remaps, config in home/dot_config/private_karabiner
         "orcaslicer"
         "bambu-studio"
